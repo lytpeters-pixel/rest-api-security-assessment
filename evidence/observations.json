@@ -1,0 +1,144 @@
+[
+  {
+    "case": "missing_identity",
+    "expected_status": 401,
+    "observed": {
+      "status": 401,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "29",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "error": "identity_required"
+      }
+    },
+    "status_matches": true
+  },
+  {
+    "case": "owner_reads_record",
+    "expected_status": 200,
+    "observed": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "36",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "id": "alice-1",
+        "amount_cents": 1200
+      }
+    },
+    "status_matches": true
+  },
+  {
+    "case": "other_member_denied",
+    "expected_status": 404,
+    "observed": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "21",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "error": "not_found"
+      }
+    },
+    "status_matches": true
+  },
+  {
+    "case": "missing_record",
+    "expected_status": 404,
+    "observed": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "21",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "error": "not_found"
+      }
+    },
+    "status_matches": true
+  },
+  {
+    "case": "member_denied_reconciliation",
+    "expected_status": 403,
+    "observed": {
+      "status": 403,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "21",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "error": "forbidden"
+      }
+    },
+    "status_matches": true
+  },
+  {
+    "case": "auditor_reads_summary",
+    "expected_status": 200,
+    "observed": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "19",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "invoice_count": 3
+      }
+    },
+    "status_matches": true
+  },
+  {
+    "case": "valid_page_limit",
+    "expected_status": 200,
+    "observed": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "48",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "items": [
+          {
+            "id": "alice-1",
+            "amount_cents": 1200
+          }
+        ]
+      }
+    },
+    "status_matches": true
+  },
+  {
+    "case": "out_of_range_page_limit",
+    "expected_status": 400,
+    "observed": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "25",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "error": "invalid_limit"
+      }
+    },
+    "status_matches": true
+  }
+]

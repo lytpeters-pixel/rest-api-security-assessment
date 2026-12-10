@@ -1,0 +1,13 @@
+test_auditor_does_not_inherit_record_access (test_api.ApiTests) ... ok
+test_denial_and_missing_bodies_match (test_api.ApiTests) ... ok
+test_evidence_cases_match_expected_status (test_api.ApiTests) ... ok
+test_http_identity_header_cannot_set_internal_identity (test_api.ApiTests) ... ok
+test_page_size_and_query_validation (test_api.ApiTests) ... ok
+test_projection_uses_allowlisted_fields (test_api.ApiTests) ... ok
+test_security_headers_on_success_and_error (test_api.ApiTests) ... ok
+test_unsupported_method_has_allow_header (test_api.ApiTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
