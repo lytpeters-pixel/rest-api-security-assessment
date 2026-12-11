@@ -2,16 +2,24 @@
 
 A controlled assessment of a read-only invoice API with three synthetic identities and three synthetic records. The API is a WSGI application exercised in-process. Each case compares a stated control expectation with the observed status and response body.
 
-## Install and run
+## Quick start · authenticated demo
 
 Use Python 3.9 or newer. Run from the repository root. There are no third-party dependencies and no listening socket.
 
 ```sh
-python3 -m api_lab
+python3 -m api_lab.control_run
 python3 -m unittest discover -s tests -v
 ```
 
-The first command emits JSON evidence and exits 1 if any expected response status differs. `api_lab/app.py` applies the role, ownership, output and pagination rules. `api_lab/harness.py` provides the internal WSGI context and records the result. Trusted fixture identity is supplied in-process. The test suite verifies that a request header cannot supply it.
+The demo creates expiring opaque credentials for synthetic users. It checks credential lifecycle, invoice ownership, authoritative amounts and a per-user request budget. It emits sanitized JSON and exits with an error if an observed status differs from its expected status. See the [recorded authenticated run](evidence/control-results.json).
+
+### Verify one case yourself
+
+```sh
+python3 -m unittest discover -s tests -p test_secure.py -v -k test_payment_preview_enforces_invoice_ownership
+```
+
+Expect one passing test. The fixture owner receives a 200 preview. Another member receives the same 404 response as for a missing invoice. The test runs entirely in-process against synthetic records.
 
 ## Assessment coverage
 
@@ -23,7 +31,7 @@ The first command emits JSON evidence and exits 1 if any expected response statu
 | Function authorization, API5 | Members receive 403 for reconciliation. The auditor receives the aggregate without access to individual member records. | Check function-level roles separately from object ownership. |
 | Cache configuration, API8 | Success and error responses both returned `Cache-Control: no-store`. | Validate cache policy at the reverse proxy or browser boundary as well. |
 
-The 401 fixture confirms missing identity handling at the app boundary. Real authentication and upstream trust are outside this lab. [OWASP API Security Top 10:2023](https://api-security.owasp.org/editions/2023/en/0x11-t10/)
+The 401 fixture confirms missing identity handling at the app boundary. Production credential issuance and upstream trust are outside this lab. [OWASP API Security Top 10:2023](https://api-security.owasp.org/editions/2023/en/0x11-t10/)
 
 ## Results and limitations
 
@@ -37,13 +45,11 @@ Sketch a matrix of subject, role, operation and object relationship before revie
 
 AI-assisted implementation, documentation and test execution for Peter Olaitan's portfolio. Peter's independent reproduction and review are pending.
 
-## Upgrade verification
+## Implementation and original fixture
 
-The original identity-injected WSGI harness remains reproducible. Its fixture bypasses credential issuance as part of setup and had no per-user request budget or payment-preview control. The new in-process wrapper requires a locally issued opaque credential, validates expiry and revocation, applies a locked per-principal fixed window, and checks ownership and authoritative integer amounts before a read-only preview. The [upgrade run](evidence/control-results.json) records eight observed contract cases. The wrapper uses in-memory sessions and rate counters; it models neither externally exposed login nor a distributed rate limiter.
+`api_lab/secure.py` validates credential expiry and revocation and applies a locked per-principal fixed window. `api_lab/app.py` implements role, ownership, output and pagination rules. `api_lab/harness.py` provides the in-process WSGI context and captures responses. The lab uses in-memory sessions and request counts.
 
-```sh
-python3 -m api_lab.control_run
-```
+Run `python3 -m api_lab` for the original identity-injected harness. It still emits the original cases and results for comparison.
 
 ```mermaid
 flowchart LR
