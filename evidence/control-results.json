@@ -1,0 +1,136 @@
+[
+  {
+    "case": "credential_required",
+    "expected": 401,
+    "observed": {
+      "status": 401,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "29",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "www-authenticate": "Bearer"
+      },
+      "body": {
+        "error": "identity_required"
+      }
+    }
+  },
+  {
+    "case": "owner_preview",
+    "expected": 200,
+    "observed": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "53",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "id": "alice-1",
+        "amount_cents": 1200,
+        "mode": "preview"
+      }
+    }
+  },
+  {
+    "case": "authoritative_balance",
+    "expected": 409,
+    "observed": {
+      "status": 409,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "37",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "error": "amount_must_equal_balance"
+      }
+    }
+  },
+  {
+    "case": "invalid_amount",
+    "expected": 400,
+    "observed": {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "27",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "error": "invalid_preview"
+      }
+    }
+  },
+  {
+    "case": "principal_budget",
+    "expected": 429,
+    "observed": {
+      "status": 429,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "36",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "retry-after": "30"
+      },
+      "body": {
+        "error": "request_budget_exhausted"
+      }
+    }
+  },
+  {
+    "case": "separate_principal_and_ownership",
+    "expected": 404,
+    "observed": {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "21",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "error": "not_found"
+      }
+    }
+  },
+  {
+    "case": "window_boundary",
+    "expected": 200,
+    "observed": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "36",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      },
+      "body": {
+        "id": "alice-1",
+        "amount_cents": 1200
+      }
+    }
+  },
+  {
+    "case": "revoked_credential",
+    "expected": 401,
+    "observed": {
+      "status": 401,
+      "headers": {
+        "content-type": "application/json",
+        "content-length": "29",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff",
+        "www-authenticate": "Bearer"
+      },
+      "body": {
+        "error": "identity_required"
+      }
+    }
+  }
+]
