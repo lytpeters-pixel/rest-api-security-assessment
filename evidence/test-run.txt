@@ -11,10 +11,11 @@ test_concurrent_budget_admission_is_atomic (test_secure.SecureInvoiceTests) ... 
 test_evidence_covers_validations_and_hides_tokens (test_secure.SecureInvoiceTests) ... ok
 test_expiry_at_boundary_and_roles (test_secure.SecureInvoiceTests) ... ok
 test_missing_malformed_and_unrecognized_credentials (test_secure.SecureInvoiceTests) ... ok
+test_payment_preview_enforces_invoice_ownership (test_secure.SecureInvoiceTests) ... ok
 test_rotation_keeps_one_principal_budget_and_reset_is_exact (test_secure.SecureInvoiceTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.004s
+Ran 14 tests in 0.003s
 
 OK
 
@@ -31,9 +32,10 @@ test_concurrent_budget_admission_is_atomic (test_secure.SecureInvoiceTests.test_
 test_evidence_covers_validations_and_hides_tokens (test_secure.SecureInvoiceTests.test_evidence_covers_validations_and_hides_tokens) ... ok
 test_expiry_at_boundary_and_roles (test_secure.SecureInvoiceTests.test_expiry_at_boundary_and_roles) ... ok
 test_missing_malformed_and_unrecognized_credentials (test_secure.SecureInvoiceTests.test_missing_malformed_and_unrecognized_credentials) ... ok
+test_payment_preview_enforces_invoice_ownership (test_secure.SecureInvoiceTests.test_payment_preview_enforces_invoice_ownership) ... ok
 test_rotation_keeps_one_principal_budget_and_reset_is_exact (test_secure.SecureInvoiceTests.test_rotation_keeps_one_principal_budget_and_reset_is_exact) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.003s
+Ran 14 tests in 0.002s
 
 OK
