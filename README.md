@@ -27,7 +27,7 @@ The 401 fixture confirms missing identity handling at the app boundary. Real aut
 
 ## Results and limitations
 
-[Verification notes](evidence/verification.md) describe the execution and fixes. See the [scenario observations](evidence/observations.json) and [test transcript](evidence/test-run.txt). Scope is limited to these routes, roles and fixture records. The exercise does not establish timing equivalence or behavior through a live server, credential pipeline, production datastore, or cache.
+[Verification notes](evidence/verification.md) describe the execution and fixes. See the [scenario observations](evidence/observations.json) and [test transcript](evidence/test-run.txt). Scope is limited to these routes, roles and fixture records. The original exercise does not establish timing equivalence or behavior through a live server, credential pipeline, production datastore, or cache.
 
 ## Interview preparation
 
@@ -36,3 +36,18 @@ Sketch a matrix of subject, role, operation and object relationship before revie
 ## Provenance
 
 AI-assisted implementation, documentation and test execution for Peter Olaitan's portfolio. Peter's independent reproduction and review are pending.
+
+## Upgrade verification
+
+The original identity-injected WSGI harness remains reproducible. Its fixture bypasses credential issuance as part of setup and had no per-user request budget or payment-preview control. The new in-process wrapper requires a locally issued opaque credential, validates expiry and revocation, applies a locked per-principal fixed window, and checks ownership and authoritative integer amounts before a read-only preview. The [upgrade run](evidence/control-results.json) records eight observed contract cases. The wrapper uses in-memory sessions and rate counters; it models neither externally exposed login nor a distributed rate limiter.
+
+```sh
+python3 -m api_lab.control_run
+```
+
+```mermaid
+flowchart LR
+    A[Synthetic WSGI request] --> B[Credential lookup and budget] --> C[Ownership role or preview rule] --> D[Status and sanitized evidence]
+```
+
+[Current test transcript](evidence/test-run.txt)
