@@ -30,12 +30,13 @@ INVOICES = {
 }
 
 
-def respond(start_response, code, result):
+def respond(start_response, code, result, extra_headers=()):
     body = json.dumps(result, separators=(",", ":")).encode("utf-8")
     headers = [("Content-Type", "application/json"), ("Content-Length", str(len(body))),
                ("Cache-Control", "no-store"), ("X-Content-Type-Options", "nosniff")]
     if code == HTTPStatus.METHOD_NOT_ALLOWED:
         headers.append(("Allow", "GET"))
+    headers.extend(extra_headers)
     start_response(f"{code.value} {code.phrase}", headers)
     return [body]
 
