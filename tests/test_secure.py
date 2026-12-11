@@ -46,3 +46,21 @@ class SecureInvoiceTests(unittest.TestCase):
         for row in exercise():
             self.assertEqual(row["observed"]["status"], row["expected"], row["case"])
             self.assertNotIn("authorization", row["observed"]["headers"])
+
+
+    def test_payment_preview_enforces_invoice_ownership(self):
+        owner = self.api.issue("alice")
+        other_member = self.api.issue("blake")
+        path = "/v1/payment-preview"
+        query = "invoice=alice-1&amount_cents=1200"
+
+        allowed = request(path, query=query, app=self.api, authorization=f"Bearer {owner}")
+        denied = request(path, query=query, app=self.api, authorization=f"Bearer {other_member}")
+        missing = request(path, query="invoice=absent&amount_cents=1200",
+                          app=self.api, authorization=f"Bearer {other_member}")
+
+        self.assertEqual((allowed["status"], allowed["body"]), (
+            200, {"id": "alice-1", "amount_cents": 1200, "mode": "preview"},
+        ))
+        self.assertEqual((denied["status"], denied["body"]), (404, {"error": "not_found"}))
+        self.assertEqual(denied, missing)
